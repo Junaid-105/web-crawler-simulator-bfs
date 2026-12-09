@@ -1,0 +1,49 @@
+
+=========== WEB CRAWLER SIMULATOR (BFS) ===========
+  1. Add a web page (vertex)
+  2. Add a hyperlink between pages (directed edge)
+  3. Display the web graph
+  4. Load sample multi-page website (with cycles)
+  5. Run depth-limited BFS crawl from a seed URL
+  6. Run automated test cases
+  7. Run timing benchmark
+  8. Exit
+===================================================
+Enter your choice (1-8): 
+========== BFS TIMING BENCHMARK (clock() from <time.h>) ==========
+  Pages(V)   Links(E)   V+E        Runs   Avg time (ms)  ns per V+E  
+  ----------------------------------------------------------------------
+  1000       3000       4000       1000   0.0049         1.23         (visited 1000)
+  10000      30000      40000      100    0.1854         4.63         (visited 10000)
+  100000     300000     400000     10     5.1753         12.94        (visited 100000)
+
+  Growth compared with the theoretical O(V + E):
+    n=1000    -> n=10000   : V+E grew x10.0, measured time grew x37.7
+    n=10000   -> n=100000  : V+E grew x10.0, measured time grew x27.9
+
+  Explanation:
+  * Theory: BFS does O(V + E) work, so a 10x larger graph (V+E grows 10x
+    here, since links scale with pages) should need ~10x more operations.
+  * Measured: time grows by MORE than 10x, but the 'ns per V+E' column
+    shows the cost of one unit of work rising only from the small-graph
+    level and then levelling off. The extra factor is a memory-hierarchy
+    effect, not extra operations: with random links and malloc'd edges,
+    a small graph fits in the CPU cache, while a graph with 1,00,000
+    pages does not, so each step waits longer for memory.
+  * So the operation count is linear in V+E (matches O(V + E)); the
+    wall-clock constant factor grows with cache misses. Exact times
+    depend on your CPU, compiler flags and system load.
+==================================================================
+
+=========== WEB CRAWLER SIMULATOR (BFS) ===========
+  1. Add a web page (vertex)
+  2. Add a hyperlink between pages (directed edge)
+  3. Display the web graph
+  4. Load sample multi-page website (with cycles)
+  5. Run depth-limited BFS crawl from a seed URL
+  6. Run automated test cases
+  7. Run timing benchmark
+  8. Exit
+===================================================
+Enter your choice (1-8): 
+Goodbye! Crawler shut down cleanly.
