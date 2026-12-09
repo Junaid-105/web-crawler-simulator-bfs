@@ -1,0 +1,71 @@
+
+=========== WEB CRAWLER SIMULATOR (BFS) ===========
+  1. Add a web page (vertex)
+  2. Add a hyperlink between pages (directed edge)
+  3. Display the web graph
+  4. Load sample multi-page website (with cycles)
+  5. Run depth-limited BFS crawl from a seed URL
+  6. Run automated test cases
+  7. Run timing benchmark
+  8. Exit
+===================================================
+Enter your choice (1-8): 
+========== AUTOMATED TEST CASES ==========
+
+  Test 1: Normal multi-page crawl (sample site with cycles)
+    Input    : sample site, start=0 (home), depth=10
+    Expected : count=9 order=[0,1,2,3,4,5,6,8,7]
+    Actual   : count=9 order=[0,1,2,3,4,5,6,8,7]
+    Result   : PASS
+
+  Test 5: Depth-limited crawl stops early
+    Input    : sample site, start=0, depth=1 and depth=0
+    Expected : d1: count=4 order=[0,1,2,3] | d0: count=1 order=[0]
+    Actual   : d1: count=4 order=[0,1,2,3] | d0: count=1 order=[0]
+    Result   : PASS
+
+  Test 6: Invalid input: out-of-bounds start index / negative depth
+    Input    : start=99,depth=3 ; start=-1,depth=3 ; start=0,depth=-1
+    Expected : start=99 -> -1, start=-1 -> -1, depth=-1 -> -1
+    Actual   : start=99 -> -1, start=-1 -> -1, depth=-1 -> -1
+    Result   : PASS
+
+  Test 2: Edge case: empty graph
+    Input    : no pages, start=0, depth=3
+    Expected : returned -1 (nothing to crawl, no crash)
+    Actual   : returned -1
+    Result   : PASS
+
+  Test 3: Edge case: single isolated page
+    Input    : 1 page (no links), start=0, depth=5
+    Expected : count=1 order=[0]
+    Actual   : count=1 order=[0]
+    Result   : PASS
+
+  Test 4: Edge case: duplicate pages, duplicate links, cycle + self-link
+    Input    : pages a,b,c,a(dup); links a>b,a>b(dup),b>c,c>a,a>a; crawl from 0
+    Expected : dupPage=0 pages=3 dupLink=0 links=4 count=3 order=[0,1,2]
+    Actual   : dupPage=0 pages=3 dupLink=0 links=4 count=3 order=[0,1,2]
+    Result   : PASS
+
+  Test 7: Bonus: unreachable (disconnected) pages are not visited
+    Input    : a>b and c>d only; start=0, depth=10
+    Expected : count=2 order=[0,1]
+    Actual   : count=2 order=[0,1]
+    Result   : PASS
+
+  SUMMARY: 7 passed, 0 failed, 7 total
+==========================================
+
+=========== WEB CRAWLER SIMULATOR (BFS) ===========
+  1. Add a web page (vertex)
+  2. Add a hyperlink between pages (directed edge)
+  3. Display the web graph
+  4. Load sample multi-page website (with cycles)
+  5. Run depth-limited BFS crawl from a seed URL
+  6. Run automated test cases
+  7. Run timing benchmark
+  8. Exit
+===================================================
+Enter your choice (1-8): 
+Goodbye! Crawler shut down cleanly.
